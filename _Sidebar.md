@@ -1,5 +1,6 @@
-* [Home]()
-  * [Built-in representations](https://github.com/zspitz/ExpressionTreeToString/wiki#why-not-the-built-in-net-representations----tostring-and-debugview)
-  * [**ToString** extension methods](https://github.com/zspitz/ExpressionTreeToString/wiki#tostring-extension-methods)
-  * [Find a node in the string](https://github.com/zspitz/ExpressionTreeToString/wiki#individual-nodes-represented-in-the-final-string)
-  * [`language` parameter](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter)
+[Home](https://github.com/zspitz/ExpressionTreeToString/wiki)
+
+* [Built-in representations](https://github.com/zspitz/ExpressionTreeToString/wiki#why-not-the-built-in-net-representations----tostring-and-debugview)
+* [**ToString** extension methods](https://github.com/zspitz/ExpressionTreeToString/wiki#tostring-extension-methods)
+* [Find a node in the string](https://github.com/zspitz/ExpressionTreeToString/wiki#individual-nodes-represented-in-the-final-string)
+* [`language` parameter](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter)
