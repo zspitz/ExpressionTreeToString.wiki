@@ -1,4 +1,4 @@
-Welcome to the wiki for the ExpressionTreeToString library!
+Welcome to the wiki for the ExpressionTreeToString library.
 
 This library generates string representations of expression trees and related types:
 
