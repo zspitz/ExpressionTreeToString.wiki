@@ -52,7 +52,7 @@ and `category` is one of [these](https://github.com/zspitz/ExpressionTreeToStrin
 * `Type check`
 * `Unary`
 
-The static constructor automatically loads types in assemblies that start with `ExpressionTreeTestObjects` -- ExpressionTreeTestObjects.CSharp.dll, and ExpressionTreeTestObjects.VB.dll. However, if you want to add your own fields, decorate them with the `TestObject` attribute. Then you can call the static `LoadType` method on the containing type:
+The static constructor automatically loads types in assemblies that start with `ExpressionTreeTestObjects` -- ExpressionTreeTestObjects.CSharp.dll, and ExpressionTreeTestObjects.VB.dll. However, if you want to add additional fields, decorate them with the `TestObject` attribute. Then you can call the static `LoadType` method on the containing type:
 
     Objects.LoadType(typeof(MyCustomType));
 
