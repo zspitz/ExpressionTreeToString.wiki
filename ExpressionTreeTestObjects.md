@@ -16,7 +16,7 @@ The objects are available by referencing the NuGet package, and calling the stat
 
     (string category, string source, string name, object o)[] lst = Objects.Get();
 
-where `source` is one of the following:
+where `source` is the type where the object is defined -- one of the following:
 
 | Source | Description |
 | --- | --- |
@@ -52,6 +52,14 @@ and `category` is one of [these](https://github.com/zspitz/ExpressionTreeToStrin
 * `Type check`
 * `Unary`
 
-The C# and VB compiler test expressions were added while I was working on the corresponding formatters. For the factory methods, I used reflection to build a list of all the methods and overloads at `System.Linq.Expressions.Expression` and created expressions by calling each one.
+The static constructor automatically loads types in assemblies that start with `ExpressionTreeTestObjects` -- ExpressionTreeTestObjects.CSharp.dll, and ExpressionTreeTestObjects.VB.dll. However, if you want to add your own fields, you can call the static `LoadType` method with your own types:
 
-The result is pretty comprehensive, with one limitation: I didn't write test expressions for overloads which take an additional `MethodInfo` (such as [this one](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.expression.add?view=netframework-4.8#System_Linq_Expressions_Expression_Add_System_Linq_Expressions_Expression_System_Linq_Expressions_Expression_System_Reflection_MethodInfo_). (See https://github.com/zspitz/ExpressionTreeToString/issues/20.)
+   Objects.LoadType(typeof(MyCustomType));
+
+and it will add the object. The type name becomes the `source`, and the field name becomes the `objectName`.
+
+---
+
+The C# and VB compiler test expressions were added as I was working on the corresponding formatters. For the factory methods, I used reflection to build a list of all the methods and overloads at `System.Linq.Expressions.Expression` and created expressions by calling each one.
+
+The result is pretty comprehensive, with one limitation: I didn't write test expressions for overloads which take an additional `MethodInfo`, like [this one](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.expression.add?view=netframework-4.8#System_Linq_Expressions_Expression_Add_System_Linq_Expressions_Expression_System_Linq_Expressions_Expression_System_Reflection_MethodInfo_). This is being tracked at [#20](https://github.com/zspitz/ExpressionTreeToString/issues/20.)
