@@ -54,7 +54,7 @@ and `category` is one of [these](https://github.com/zspitz/ExpressionTreeToStrin
 
 The static constructor automatically loads types in assemblies that start with `ExpressionTreeTestObjects` -- ExpressionTreeTestObjects.CSharp.dll, and ExpressionTreeTestObjects.VB.dll. However, if you want to add your own fields, you can call the static `LoadType` method with your own types:
 
-   Objects.LoadType(typeof(MyCustomType));
+    Objects.LoadType(typeof(MyCustomType));
 
 and it will add the object. The type name becomes the `source`, and the field name becomes the `objectName`.
 
