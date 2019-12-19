@@ -1,12 +1,12 @@
 [![NuGet TestObjects Status](https://img.shields.io/nuget/v/ExpressionTreeTestObjects.svg?style=flat&max-age=86400)](https://www.nuget.org/packages/ExpressionTreeTestObjects/)
 
-As part of the development of this project, I needed a comprehensive set of expression trees to test the formatters against. This set of objects is available as a Nuget package.
-
 Expression trees (and related objects) can be written in three ways:
 
 * The C# compiler
 * The VB compiler
 * Factory methods at **System.Linq.Expressions.Expression**
+
+As part of the development of this project, I needed a comprehensive set of expression trees to test the formatters against. This set of objects is available as a Nuget package.
 
 Each expression object is a field with the [`TestObject` attribute](https://github.com/zspitz/ExpressionTreeToString/blob/master/TestObjects/TestObjectAttribute.cs) applied to it.
 
