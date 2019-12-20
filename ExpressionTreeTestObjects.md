@@ -6,7 +6,7 @@ Expression trees (and related objects) can be written in three ways:
 * The VB compiler
 * Factory methods at **System.Linq.Expressions.Expression**
 
-As part of the development of this project, I needed a comprehensive set of expression trees to test the formatters against. This set of objects is available as a Nuget package.
+As part of the development of this project, I needed a comprehensive set of expression trees to test the formatters against. This set of objects is available as a [Nuget package](https://www.nuget.org/packages/ExpressionTreeTestObjects/).
 
 Each expression object is a field with the [`TestObject` attribute](https://github.com/zspitz/ExpressionTreeToString/blob/master/TestObjects/TestObjectAttribute.cs) applied to it.
 
