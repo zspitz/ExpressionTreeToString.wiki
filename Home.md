@@ -42,7 +42,7 @@ There is also the [`DebugView`  property](https://docs.microsoft.com/en-us/dotne
   }
   ```
 
-but the additional information is not always necessary, and can make it even harder to read. Also, unless you want to jump through some reflection hoops, you can only read this property while in a debugging session.
+but the additional information is not always necessary, and can make it even harder to read. Also, unless you want to [jump through some reflection hoops](https://stackoverflow.com/a/31360768), you can only read this property while in a debugging session.
 
 ## `.ToString` extension methods
 
