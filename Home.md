@@ -231,7 +231,6 @@ Literals are rendered as follows, depending on the value passed into the `langua
 | System.Boolean | `true` / `false` | `True` / `False` | ToString |
 | System.Char | `'a'` | `"a"C` | |
 | System.DateTime |  | `#1-1-1980#` (using ToString) |  |
-| System.TimeSpan |  | `#1:1:1#` (using ToString) | |
 | System.String (no control characters) | `"abcd"` | `"abcd"` | `"abcd"` |
 | System.String (with control characters) | `"ab\ncd"` | `"ab`<br/>`cd"` | |
 | Enum values | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` |
