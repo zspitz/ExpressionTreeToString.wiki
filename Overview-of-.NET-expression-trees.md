@@ -1,3 +1,7 @@
+<sub>An expanded version of this page appeared in the September 2019 volume of MSDN Magazine, and can currently be seen [at the Microsoft documentation site](https://docs.microsoft.com/en-us/archive/msdn-magazine/2019/september/net-development-expression-trees-in-visual-basic-and-csharp).</sub>
+
+---
+
 > An _expression_ is a sequence of one or more operands and zero or more operators that can be evaluated to a single value, object, method, or namespace. ([C# Programming Guide](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/expressions))
 
 .NET _expression trees_ are objects that represent various expressions (or statements), and that you can use in code. For example, consider the following expression:
