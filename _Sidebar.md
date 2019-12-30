@@ -10,6 +10,12 @@
 
 [ExpressionTreeTestObjects](https://github.com/zspitz/ExpressionTreeToString/wiki/ExpressionTreeTestObjects)
 
+---
+
+[Changelog \ Roadmap](https://github.com/zspitz/ExpressionTreeToString/wiki/Changelog-%5C--Roadmap)
+
 [Project / solution structure](https://github.com/zspitz/ExpressionTreeToString/wiki/Project---solution-structure)
+
+---
 
 [Overview of .NET expression trees](https://github.com/zspitz/ExpressionTreeToString/wiki/Overview-of-.NET-expression-trees)
