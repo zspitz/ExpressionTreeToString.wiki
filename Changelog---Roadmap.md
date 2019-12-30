@@ -1,3 +1,10 @@
+## vNext
+
+* [Additional formatters](https://github.com/zspitz/ExpressionTreeToString/issues/14)
+* [Plugin architecture](https://github.com/zspitz/ExpressionTreeToString/issues/12)
+* [Add parentheses when needed for order of operations](https://github.com/zspitz/ExpressionTreeToString/issues/15)
+* [Allow writing to arbitrary positions in the WriterBase StringBuilder](https://github.com/zspitz/ExpressionTreeToString/issues/8)
+
 ## 2.0
 
 * String rendering library is now in its own repo (this one).
