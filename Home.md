@@ -46,7 +46,7 @@ but the additional information is not always necessary, and can make it even har
 
 ## `.ToString` extension methods
 
-The string rendering library provides a set of `.ToString` extension methods on the various types used in expression trees -- `Expression`, `CatchBlock` etc.. You pass in the formatter name to use when rendering the string (and optionally the language for rendering literals and type names; see below).
+The string rendering library provides a set of `.ToString` extension methods on the various types used in expression trees -- `Expression`, `CatchBlock` etc.. You pass in the formatter name to use when rendering the string (and [optionally the language for rendering literals and type names](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter)).
 
 There are currently five available formatters:
 
