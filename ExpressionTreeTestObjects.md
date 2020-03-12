@@ -1,10 +1,10 @@
 [![NuGet TestObjects Status](https://img.shields.io/nuget/v/ExpressionTreeTestObjects.svg?style=flat&max-age=86400)](https://www.nuget.org/packages/ExpressionTreeTestObjects/)
 
-Expression trees (and related objects) can be written in three ways:
+Expression trees (and related objects) can be generated in three ways:
 
-* The C# compiler
-* The VB compiler
-* Factory methods at **System.Linq.Expressions.Expression**
+* Calling the factory methods at **System.Linq.Expressions.Expression**
+* In C#, assigning a lambda expression to an `Expression<T>` variable, parameter or property; the C# compiler generates an expression tree corresponding to the code of the lambda expression
+* The VB compiler also generates expression trees from VB lambda expressions assigned to `Expression<T>`.
 
 As part of the development of this project, I needed a comprehensive set of expression trees to test the formatters against. This set of objects is available as a [Nuget package](https://www.nuget.org/packages/ExpressionTreeTestObjects/).
 
@@ -20,9 +20,9 @@ where `source` is the type where the object is defined -- one of the following:
 
 | Source | Description |
 | --- | --- |
+| `Factory methods` | Factory methods |
 | `CSCompiler` | C# compiler |
 | `VBCompiler` | VB compiler |
-| `Factory methods` | Factory methods |
 
 and `category` is one of [these](https://github.com/zspitz/ExpressionTreeToString/blob/master/TestObjects/Categories.cs) values:
 
