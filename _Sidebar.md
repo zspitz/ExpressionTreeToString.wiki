@@ -1,4 +1,4 @@
-### Library
+#### Library
 
 * [Home](https://github.com/zspitz/ExpressionTreeToString/wiki)  
   * [Built-in representations](https://github.com/zspitz/ExpressionTreeToString/wiki#why-not-the-built-in-net-representations----tostring-and-debugview)  
@@ -9,11 +9,11 @@
 * [`BlockExpression` rendering](https://github.com/zspitz/ExpressionTreeToString/wiki/%60BlockExpression%60-rendering-in-C%23-and-Visual-Basic-formatters)  
 * [ExpressionTreeTestObjects](https://github.com/zspitz/ExpressionTreeToString/wiki/ExpressionTreeTestObjects)  
 
-### Project
+#### Project
 
 * [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeToString/wiki/Changelog-%5C--Roadmap)
 * [Project / solution structure](https://github.com/zspitz/ExpressionTreeToString/wiki/Project---solution-structure)
 
-### General
+#### Misc
 
 * [Overview of .NET expression trees](https://github.com/zspitz/ExpressionTreeToString/wiki/Overview-of-.NET-expression-trees)
