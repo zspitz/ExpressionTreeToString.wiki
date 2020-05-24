@@ -95,6 +95,7 @@ There are currently five available formatters:
     )
   */
   ```
+  Note that you need to reuse the same parameter object across the entire expression tree, so we use a non-syntactical inline variable declaration (`var p = ...`). Ideally this declaration should be before the first function call; this is tracked in https://github.com/zspitz/ExpressionTreeToString/issues/8.
 
 * `Object notation` -- describes objects and collections using initializer syntax:
 
@@ -199,7 +200,7 @@ This tells us that the object corresponding to the expression `p.DOB.DayOfWeek` 
 
 ## The `language` parameter
 
-When using the factory methods formatter, you can also specify the language for rendering literals, type names and other code constructs as `C#` (the default) or `Visual Basic`:
+When using the non-language formatters (i.e. factory methods, object notation, or textual tree formatters) you can also specify the language for rendering literals, type names and other code constructs as `C#` (the default) or `Visual Basic`:
 
   ```csharp
   Console.WriteLine(expr.ToString("Factory methods", "Visual Basic"));
@@ -256,3 +257,5 @@ Some instances of types in the `System.Reflection` namespace have special handli
 Type names are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in.
 
 Generic types use the language-specific syntax -- `List<string>` or `List(Of Date)` instead of ``List`1``.
+
+Note that if you try to pass in the `language` parameter together with one of the language formatters (`C#` or `Visual Basic`) it will be ignored.
