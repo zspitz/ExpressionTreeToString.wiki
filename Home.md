@@ -6,13 +6,13 @@ Expression<Func<Person, bool>> expr = p => p.DOB.DayOfWeek == DayOfWeek.Tuesday;
 Console.WriteLine(expr.ToString("C#"));
 // prints:
 /*
-    (Person p) => (int)p.DOB.DayOfWeek == 2
+    (Person p) => p.DOB.DayOfWeek == DayOfWeek.Tuesday
 */
 
 Console.WriteLine(expr.ToString("Visual Basic"));
 // prints:
 /*
-    Function(p As Person) CInt(p.DOB.DayOfWeek) = 2
+    Function(p As Person) p.DOB.DayOfWeek = DayOfWeek.Tuesday
 */
 ```
 
@@ -55,7 +55,7 @@ There are currently five available formatters:
   ```csharp
   Console.WriteLine(expr.ToString("C#"));
   /*
-    (Person p) => (int)p.DOB.DayOfWeek == 2
+    (Person p) => p.DOB.DayOfWeek == DayOfWeek.Tuesday
   */
   ```
 
@@ -64,7 +64,7 @@ There are currently five available formatters:
   ```csharp
   Console.WriteLine(expr.ToString("Visual Basic"));
   /*
-    Function(p As Person) CInt(p.DOB.DayOfWeek) = 2
+    Function(p As Person) p.DOB.DayOfWeek = DayOfWeek.Tuesday
   */
   ```
 
@@ -186,17 +186,16 @@ which would print:
 
 ```text
 Path                                         Substring
--------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------
 Parameters[0]                                 Person p
-Body.Left.Operand.Expression.Expression                         p
-Body.Left.Operand.Expression                                    p.DOB
-Body.Left.Operand                                               p.DOB.DayOfWeek
-Body.Left                                                  (int)p.DOB.DayOfWeek
-Body.Right                                                                         2
-Body                                                       (int)p.DOB.DayOfWeek == 2
-                                             (Person p) => (int)p.DOB.DayOfWeek == 2
+Body.Left.Operand.Expression.Expression                    p
+Body.Left.Operand.Expression                               p.DOB
+Body.Left.Operand                                          p.DOB.DayOfWeek
+Body.Right                                                                    DayOfWeek.Tuesday
+Body                                                       p.DOB.DayOfWeek == DayOfWeek.Tuesday
+                                             (Person p) => p.DOB.DayOfWeek == DayOfWeek.Tuesday
 ```
-This tells us that the object corresponding to the expression `p.DOB.DayOfWeek` is at `expr.Body.Left.Operand`.
+This tells us that the object corresponding to the text `p.DOB.DayOfWeek` is at `expr.Body.Left.Operand`.
 
 ## The `language` parameter
 
@@ -212,7 +211,7 @@ When using the non-language formatters (i.e. factory methods, object notation, o
               MakeMemberAccess(p,
                   GetType(Person).GetProperty("LastName")
               ),
-              GetType(String).GetMethod("StartsWith"),
+              GetType(String).GetMethod("StartsWith", { GetType(String) }),
               Constant("A")
           ),
           Dim p = Parameter(
@@ -235,24 +234,25 @@ Literals are rendered as follows, depending on the value passed into the `langua
 | System.String (no control characters) | `"abcd"` | `"abcd"` | `"abcd"` |
 | System.String (with control characters) | `"ab\ncd"` | `"ab`<br/>`cd"` | |
 | Enum values | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` | `DayOfWeek.Tuesday` |
-| 1-dimensional array | `new[] { 1, "2" }` | `{ 1, "2" }` |  |
+| Flag enum values | `BindingFlags.Static | BindingFlags.Public` | `BindingFlags.Static Or BindingFlags.Public` | `BindingFlags.Static, BindingFlags.Public` |
+| 1-dimensional array | `new object[] { 1, "2" }` | `{ 1, "2" }` |  |
 | System.Tuple, System.ValueTuple | `(1, "2")` | `(1, "2")` |  `(1, "2")` |
 
 If the object/value doesn't have a matching rendering it will display as `#<TypeName>` -- e.g. `#String`, `#ArrayList` or `#Random`.
 
-Some instances of types in the `System.Reflection` namespace have special handling, using the language-specific type operator and reflection methods:
+Some instances of types in the `System.Reflection` namespace have special handling, using the language-specific type operator and reflection methods. For example, a `MethodInfo` will be rendered as a call to `GetMethod`; a PropertyInfo, as a call to `GetProperty`.
+
+If the relevant reflection method requires additional parameters in order to resolve the member -- e.g. multiple methods with the same name, or a non-public or static property -- those parameters will also be rendered:
 
 | Type / value |`"C#"` | `"Visual Basic"` |
 | -- | -- | --
 | Type | `typeof(string)` | `GetType(String)`
 | ByRef type | `typeof(string).MakeByRef()` | `GetType(String).MakeByRef()`
-| ConstructorInfo | `typeof(Timer).GetConstructor()` | `GetType(Timer).GetConstructor()`
+| ConstructorInfo | `typeof(Timer).GetConstructor(new Type[] { })` | `GetType(Timer).GetConstructor({ })`
 | EventInfo | `typeof(Timer).GetEvent("Elapsed")` | `GetType(String).GetEvent("Elapsed")` |
 | FieldInfo | `typeof(string).GetField("m_stringLength")` | `GetType(String).GetField("m_stringLength")` |
 | MethodInfo | `typeof(string).GetMethod("Clone")` | `GetType(String).GetMethod("Clone")` |
 | PropertyInfo | `typeof(string).GetProperty("Length")` | `GetType(String).GetProperty("Length")` |
-
-(Note that there is no attempt to find the appropriate overload for methods or constructors. This is being tracked at [#7](https://github.com/zspitz/ExpressionTreeToString/issues/7).)
 
 Type names are rendered using language-specific keywords: e.g. `int` instead of `Int32` with `C#` passed as the language, or `Date` instead of `DateTime` when `Visual Basic` is passed in.
 
