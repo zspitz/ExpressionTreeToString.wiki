@@ -13,11 +13,7 @@ if (DateTime.Now.Hour < 18) {
 via factory methods:
 
 ```csharp
-var writeline = typeof(Console).GetMethods().Single(x => {
-    if (x.Name != "WriteLine") { return false; }
-    var parameters = x.GetParameters();
-    return parameters.Length == 1 && parameters[0].ParameterType == typeof(string);
-});
+var writeline = typeof(Console).GetMethods("WriteLine", new [] { typeof(string) });
 Expression expr = IfThenElse(
     LessThanOrEqual(
         Property(
@@ -90,8 +86,7 @@ A `BlockExpression` whose parent is another `BlockExpression` will not be render
 // using static System.Linq.Expressions.Expression;
 // using ExpressionToString;
 
-var writeline = typeof(Console).GetMethods()
-    .Single(x => x.Name == "WriteLine" && x.GetParameters().Length == 0);
+var writeline = typeof(Console).GetMethods("WriteLine", new Type[] { });
 Expression expr = Block(
     Call(writeline),
     Block(
@@ -117,8 +112,7 @@ unless the inner `BlockExpression` introduces variables into the local scope:
 // using static System.Linq.Expressions.Expression;
 // using ExpressionToString;
 
-var writeline = typeof(Console).GetMethods()
-    .Single(x => x.Name == "WriteLine" && x.GetParameters().Length == 0);
+var writeline = typeof(Console).GetMethods("WriteLine", new Type[] { });
 Expression expr = Block(
     Call(writeline),
     Block(
@@ -150,9 +144,7 @@ For syntactic structures which expect a block of statements, the `BlockExpressio
 'Imports System.Linq.Expressions.Expression
 'Imports ExpressionToString
 
-Dim writeline = GetType(Console).GetMethods().Single(
-    Function(x) x.Name = "WriteLine" And x.GetParameters().Length = 0
-)
+Dim writeline = GetType(Console).GetMethods("WriteLine", { })
 Dim expr = IfThen(
     Constant(True),
     Block(
@@ -175,9 +167,7 @@ Console.WriteLine(expr.ToString("Visual Basic"))
 'Imports System.Linq.Expressions.Expression
 'Imports ExpressionToString
 
-Dim writeline = GetType(Console).GetMethods().Single(
-    Function(x) x.Name = "WriteLine" And x.GetParameters().Length = 0
-)
+Dim writeline = GetType(Console).GetMethods("WriteLine", { })
 Dim blockExpr = Block(
     Constant(True),
     Constant(True)
