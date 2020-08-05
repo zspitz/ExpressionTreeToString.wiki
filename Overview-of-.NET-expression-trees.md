@@ -72,7 +72,7 @@ It is also possible to generate expression trees using the factory methods at [`
 ParameterExpression prm = Parameter(typeof(int), "i");
 Expression expr = Call(
     prm,
-    typeof(int).GetMethods().Where(x => x.Name == "ToString" && !x.GetParameters().Any()).First()
+    typeof(int).GetMethod("ToString", new Type[] { })
 );
 // The above is the equivalent of `i.ToString()`, where `i` is of type `int`
 ```
@@ -126,7 +126,7 @@ A LINQ database provider (such as Entity Framework, LINQ2SQL, NHibernate) can ta
 
 (More information about this process in Entity Framework can be found [here](https://docs.microsoft.com/en-us/dotnet/framework/data/adonet/ef/language-reference/linq-to-entities).)
 
-It is thus possible to control external APIs from C# or VB.NET code, for example:
+It is thus possible to control external APIs with C# or VB.NET code itself serving as the "language" of the API, as opposed to calling methods or other public members of the API. For example:
 
 * creating web requests
 * configuring columns in a grid view
