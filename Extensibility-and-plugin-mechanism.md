@@ -26,7 +26,7 @@ Renderers.Register(
 );
 ```
 
-The `ToString` extension method with the renderer key will return the generated string:
+Calling the `ToString` extension method with the renderer key will return the generated string:
 
 ```csharp
 // using ExpressionTreeToString
