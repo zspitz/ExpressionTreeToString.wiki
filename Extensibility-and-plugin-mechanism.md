@@ -1,5 +1,3 @@
-# Extensibility
-
 The library has two goals:
 
 * Return a string rendering of an expression tree (or other related type)
