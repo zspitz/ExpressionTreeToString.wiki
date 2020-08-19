@@ -44,7 +44,7 @@ You can generate the string representation however you like -- in the above (con
 The `Renderer` delegate takes three parameters:
 
 * `o` -- the object to provide a string representation for
-* `languageArg` -- either a string (`C#`, `Visual Basic`) or `Language` enum value, which describes the [code language to use when rendering literals and type name constructs](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter)
+* `languageArg` -- either a string (`"C#"`, `"Visual Basic"`) or `Language` enum value, which describes the [code language to use when rendering literals and type name constructs](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter)
 * `usePathSpans` -- `true` if you need to generate the dictionary with the text spans corresponding to each property path
 
 and should return a value tuple with two members:
