@@ -12,7 +12,7 @@
 
 #### Project
 
-* [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeToString/wiki/Changelog-%5C--Roadmap)
+* [Changelog / Roadmap](https://github.com/zspitz/ExpressionTreeToString/wiki/Changelog-and-Roadmap)
 * [Project / solution structure](https://github.com/zspitz/ExpressionTreeToString/wiki/Project---solution-structure)
 
 #### Misc
