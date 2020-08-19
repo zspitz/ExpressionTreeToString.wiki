@@ -88,7 +88,7 @@ You can also inherit from one of the visitor-writer classes used by the built-in
 Which class you should inherit from, depends on what you're trying to do:
 
 - If you don't care about the built-in expression types at all, inherit from `WriterBase`. When a given node is passed to `WriteNode`, the implementation would forward the child expressions of the node to recursively call `WriteNode`.
-- If you want to handle the built-in expression types in a new way unrelated to existing formatters -- say XML or JSON data extracted from the expression tree -- inherit from `BuiltinsFormatter`.
+- If you want to handle the built-in expression types in a new way unrelated to existing renderers -- say XML or JSON data extracted from the expression tree -- inherit from `BuiltinsWriterVisitor`.
 - If you want to extend an existing writer-visitor, you can do so, optionally overriding the base methods as needed; for example, in order to handle various extension expression types.
 
 ## Plugin mechanism

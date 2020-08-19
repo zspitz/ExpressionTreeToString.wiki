@@ -6,7 +6,7 @@ Expression trees (and related objects) can be generated in three ways:
 * In C#, assigning a lambda expression to an `Expression<T>` variable, parameter or property; the C# compiler generates an expression tree corresponding to the code of the lambda expression
 * The VB compiler also generates expression trees from VB lambda expressions assigned to `Expression<T>`.
 
-As part of the development of this project, I needed a comprehensive set of expression trees to test the formatters against. This set of objects is available as a [Nuget package](https://www.nuget.org/packages/ExpressionTreeTestObjects/).
+As part of the development of this project, I needed a comprehensive set of expression trees to test the renderers against. This set of objects is available as a [Nuget package](https://www.nuget.org/packages/ExpressionTreeTestObjects/).
 
 Each expression object is a field with the [`TestObject` attribute](https://github.com/zspitz/ExpressionTreeToString/blob/master/TestObjects/TestObjectAttribute.cs) applied to it.
 
@@ -65,6 +65,6 @@ If you want to add additional fields:
 
 ---
 
-The C# and VB compiler test expressions were added as I was working on the corresponding formatters. For the factory methods, I used reflection to build a list of all the methods and overloads at `System.Linq.Expressions.Expression` and created expressions by calling each one.
+The C# and VB compiler test expressions were added as I was working on the corresponding renderers. For the factory methods, I used reflection to build a list of all the methods and overloads at `System.Linq.Expressions.Expression` and created expressions by calling each one.
 
 The result is pretty comprehensive, with one limitation: I didn't write test expressions for overloads which take an additional `MethodInfo`, like [this one](https://docs.microsoft.com/en-us/dotnet/api/system.linq.expressions.expression.add?view=netframework-4.8#System_Linq_Expressions_Expression_Add_System_Linq_Expressions_Expression_System_Linq_Expressions_Expression_System_Reflection_MethodInfo_). This is being tracked at [#20](https://github.com/zspitz/ExpressionTreeToString/issues/20).

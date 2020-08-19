@@ -6,7 +6,7 @@
   * [Find a node in the string](https://github.com/zspitz/ExpressionTreeToString/wiki#individual-nodes-represented-in-the-final-string)  
   * [`language` parameter](https://github.com/zspitz/ExpressionTreeToString/wiki#the-language-parameter)  
 * [Types with the ToString extension method](https://github.com/zspitz/ExpressionTreeToString/wiki/List-of-types-with-ToString-extension-method)  
-* [`BlockExpression` rendering](https://github.com/zspitz/ExpressionTreeToString/wiki/%60BlockExpression%60-rendering-in-C%23-and-Visual-Basic-formatters)  
+* [`BlockExpression` rendering](https://github.com/zspitz/ExpressionTreeToString/wiki/BlockExpression-rendering-in-C%23-and-Visual-Basic-renderers)  
 * [ExpressionTreeTestObjects](https://github.com/zspitz/ExpressionTreeToString/wiki/ExpressionTreeTestObjects)  
 * [Extensibility and plugin mechanism](https://github.com/zspitz/ExpressionTreeToString/wiki/Extensibility-and-plugin-mechanism)
 

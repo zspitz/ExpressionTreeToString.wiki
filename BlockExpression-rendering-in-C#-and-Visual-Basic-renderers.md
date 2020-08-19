@@ -45,9 +45,9 @@ if ({
 }
 ```
 
-The following sections describe how `BlockExpression` is rendered in the C# and Visual Basic formatters.
+The following sections describe how `BlockExpression` is rendered in the C# and Visual Basic renderers.
 
-## Rendering `BlockExpression`s in the C# formatter
+## Rendering `BlockExpression`s in the C# renderer
 
 When an inline expression is expected (such as in a ternary if, or some binary operation), a `BlockExpression` is rendered using parentheses and the C# comma operator:
 
@@ -136,7 +136,7 @@ Console.WriteLine(expr.ToString("C#"));
 */
 ```
 
-## Rendering `BlockExpression` in the Visual Basic formatter
+## Rendering `BlockExpression` in the Visual Basic renderer
 
 For syntactic structures which expect a block of statements, the `BlockExpression` is rendered only as its individual statements:
  
