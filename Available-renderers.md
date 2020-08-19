@@ -1,26 +1,39 @@
-* `C#` -- C#-style pseudocode
+There are currently 5 available renderers, which can be referred to either by a string or an enum value from `BuiltinRenderer`.
 
-  ```csharp
-  Console.WriteLine(expr.ToString("C#"));
-  /*
+### 1. C#-style pseudo-code
+
+* String: `"C#"`
+* Enum: `BuiltinRenderer.CSharp`
+
+```csharp
+Console.WriteLine(expr.ToString("C#"));
+/*
     (Person p) => p.DOB.DayOfWeek == DayOfWeek.Tuesday
-  */
-  ```
+*/
+```
 
-* `Visual Basic` -- Visual Basic -style pseudocode
+### 2. Visual Basic-style pseudocode
 
-  ```csharp
-  Console.WriteLine(expr.ToString("Visual Basic"));
-  /*
+* String: `"Visual Basic"`
+* Enum: `BuiltinRenderer.VisualBasic`
+
+```csharp
+Console.WriteLine(expr.ToString("Visual Basic"));
+/*
     Function(p As Person) p.DOB.DayOfWeek = DayOfWeek.Tuesday
-  */
-  ```
+*/
+```
 
-* `Factory methods` -- factory method calls used to generate the expression:
+### 3. Factory methods
 
-  ```csharp
-  Console.WriteLine(expr.ToString("Factory methods"));
-  /*
+The factory method calls used to generate the expression, or one very much like it:
+
+* String: `"Factory methods"`
+* Enum: `BuiltinRenderer.FactoryMethods`
+
+```csharp
+Console.WriteLine(expr.ToString("Factory methods"));
+/*
     // using static System.Linq.Expressions.Expression
 
     Lambda(
@@ -41,16 +54,23 @@
             "p"
         )
     )
-  */
-  ```
+*/
+```
   
-  Note that you need to reuse the same parameter object across the entire expression tree, so we use a non-syntactical inline variable declaration (`var p = ...`). Ideally this declaration should be before the first function call; this is tracked in https://github.com/zspitz/ExpressionTreeToString/issues/8.
+**Note** When generating an expression tree that contains a `ParameterExpression` instance, you need to reuse the same parameter object across the entire expression tree. Therefore, we use a non-syntactical inline variable declaration (`var p = ...`) to represent the first use of a `ParaneterExpression`.
 
-* `Object notation` -- describes objects and collections using initializer syntax:
+Ideally this declaration is a separate statement, and should be before the first function call; this is tracked in https://github.com/zspitz/ExpressionTreeToString/issues/8.
 
-  ```csharp
-  Console.WriteLine(expr.ToString("Object notation"));
-  /*
+### 4 . Object notation
+
+Describes objects and collections using initializer syntax:
+
+* String: `"Object notation"`
+* Enum: `BuiltinRenderer.ObjectNotation`
+
+```csharp
+Console.WriteLine(expr.ToString("Object notation"));
+/*
     new Expression<Func<Person, bool>> {
         NodeType = ExpressionType.Lambda,
         Type = typeof(Func<Person, bool>),
@@ -88,10 +108,15 @@
         },
         ReturnType = typeof(bool)
     }
-  */
-  ```
+*/
+```
 
-* `Textual tree` -- describes the structure of the expression tree: node type, reflection type, name and value, as appropriate
+### 5. Textual tree
+
+Describes the structure of the expression tree: node type, reflection type, name and value, as appropriate
+
+* String: `"Textual tree"`
+* Enum: `BuiltinRenderer.TextualTree`
 
   ```csharp
   Console.WriteLine(expr.ToString("Textual tree"));
