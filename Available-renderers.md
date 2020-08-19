@@ -43,6 +43,7 @@
     )
   */
   ```
+  
   Note that you need to reuse the same parameter object across the entire expression tree, so we use a non-syntactical inline variable declaration (`var p = ...`). Ideally this declaration should be before the first function call; this is tracked in https://github.com/zspitz/ExpressionTreeToString/issues/8.
 
 * `Object notation` -- describes objects and collections using initializer syntax:

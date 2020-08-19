@@ -139,7 +139,7 @@ Console.WriteLine(expr.ToString("C#"));
 ## Rendering `BlockExpression` in the Visual Basic renderer
 
 For syntactic structures which expect a block of statements, the `BlockExpression` is rendered only as its individual statements:
- 
+
 ```vb
 'Imports System.Linq.Expressions.Expression
 'Imports ExpressionToString
@@ -186,7 +186,7 @@ Console.WriteLine(expr.ToString("Visual Basic"))
 '        True
 '    End Block
 '
-``` 
+```
 
 The statements in a nested `BlockExpression` are rendered without any indication of the `BlockExpression`, only alongside the parent statements:
 

@@ -25,8 +25,8 @@ Class MyDbContext
 End Class
 
 Dim ctx = New MyDbContext
-Dim qry = 
-    From person In ctx.Person 
+Dim qry =
+    From person In ctx.Person
     Where person.LastName.StartsWith("A")
     Select person
 
@@ -44,8 +44,8 @@ However, there _is_ an `EndsWith` method on `String`. The  simplest method of co
 
 ```vb
 Dim ctx1 = New MyDbContext
-Dim qry1 = 
-    From person In ctx.Person 
+Dim qry1 =
+    From person In ctx.Person
     Where person.DateOfBirth.Year.ToString.EndsWith("9")
     Select person
 
@@ -66,7 +66,7 @@ Dim lst = New List(Of Person)
 
 ' fill list here
 
-Dim qry1 = 
+Dim qry1 =
     From person In lst
     Where person.DateOfBirth.Year.ToString.EndsWith("9")
     Select person

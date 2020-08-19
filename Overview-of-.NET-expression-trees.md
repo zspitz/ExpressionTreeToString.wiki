@@ -221,4 +221,4 @@ which we can then invoke, like any other delegate instance:
 
 ```csharp
 action.Invoke();
-```
+``
