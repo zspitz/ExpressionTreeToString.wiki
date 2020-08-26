@@ -136,6 +136,8 @@ Console.WriteLine(expr.ToString("C#"));
 */
 ```
 
+Note that within the comma operator, statements such as variable declaration (`if (string s1, true)`), are not valid C# syntax.
+
 ## Rendering `BlockExpression` in the Visual Basic renderer
 
 For syntactic structures which expect a block of statements, the `BlockExpression` is rendered only as its individual statements:
