@@ -34,6 +34,10 @@ However, the generated string has a number of limitations:
 * closed-over variables are rendered as members of a hidden class: (`value(sampleCode.Program+<>c__DisplayClass0_0).i` vs `i`).
 * only C#-style
 
+This is by design, per the [docs](https://github.com/IronLanguages/dlr/blob/master/Docs/expr-tree-spec.pdf), section 2.17:
+
+> Expression.ToString is for light weight debugging purposes only. ... ToString does not try to return semantically accurate C# or VB code in particular. We try to return terse strings loosely suggesting what an ET node contains for quick inspection only.
+
 There is also the [`DebugView` property](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/expression-trees/debugging-expression-trees-in-visual-studio), which uses a [special syntax](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/expression-trees/debugview-syntax) to represent more of the expression tree's information:
 
   ```text
