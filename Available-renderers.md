@@ -118,9 +118,9 @@ Describes the structure of the expression tree: node type, reflection type, name
 * String: `"Textual tree"`
 * Enum: `BuiltinRenderer.TextualTree`
 
-  ```csharp
-  Console.WriteLine(expr.ToString("Textual tree"));
-  /*
+```csharp
+Console.WriteLine(expr.ToString("Textual tree"));
+/*
     Lambda (Func<Person, bool>)
         Parameters[0] - Parameter (Person) p
         Body - Equal (bool)
@@ -131,3 +131,26 @@ Describes the structure of the expression tree: node type, reflection type, name
             Right - Constant (int) = 2
   */
   ```
+
+### .NET Built-in ToString rendering
+
+* String: `"ToString"`
+* Enum: `BuiltinRenderer.ToStringRenderer`
+
+```csharp
+Console.WriteLine(expr.ToString("ToString"));
+/*
+    p => (Convert(p.DOB.DayOfWeek, Int32) == 2)
+*/
+```
+
+### .NET built-in DebugView rendering
+
+* String: `"DebugView"`
+* Enum: `BuiltinRenderer.DebugView`
+
+```csharp
+.Lambda #Lambda1<System.Func`2[_tests.Person,System.Boolean]>(_tests.Person $p) {
+    (System.Int32)($p.DOB).DayOfWeek == 2
+}
+```
