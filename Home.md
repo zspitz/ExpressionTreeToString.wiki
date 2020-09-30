@@ -50,7 +50,7 @@ but the additional information is not always necessary, and can make it even har
 
 ## `.ToString` extension methods
 
-The string rendering library provides a set of `.ToString` extension methods on the various types used in expression trees -- `Expression`, `CatchBlock` etc.. You pass in a string or enum value identifying [which renderer](https://github.com/zspitz/ExpressionTreeToString/wiki/Renderers) you want to use (and [optionally the language for rendering literals and type names](#the-language-parameter)).
+The string rendering library provides a set of `.ToString` extension methods on the various types used in expression trees -- `Expression`, `CatchBlock` etc.. You pass in a string or enum value identifying [which renderer](https://github.com/zspitz/ExpressionTreeToString/wiki/Available-renderers) you want to use (and [optionally the language for rendering literals and type names](#the-language-parameter)).
 
 For example:
 
