@@ -36,6 +36,11 @@ Console.WriteLine(expr.ToString("Factory methods"));
 /*
     // using static System.Linq.Expressions.Expression
 
+    var p = Parameter(
+        typeof(Person),
+        "p"
+    );
+
     Lambda(
         Equal(
             Convert(
@@ -49,17 +54,10 @@ Console.WriteLine(expr.ToString("Factory methods"));
             ),
             Constant(2)
         ),
-        var p = Parameter(
-            typeof(Person),
-            "p"
-        )
+        p
     )
 */
 ```
-  
-**Note** When generating an expression tree that contains a `ParameterExpression` instance, you need to reuse the same parameter object across the entire expression tree. Therefore, we use a non-syntactical inline variable declaration (`var p = ...`) to represent the first use of a `ParaneterExpression`.
-
-Ideally this declaration is a separate statement, and should be before the first function call; this is tracked in https://github.com/zspitz/ExpressionTreeToString/issues/8.
 
 ### 4 . Object notation
 
