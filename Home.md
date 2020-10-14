@@ -71,7 +71,7 @@ Console.WriteLine(expr.ToString("Textual tree", Language.CSharp));
 
 ## Individual nodes represented in the final string
 
-Let's say you want to know which part of the expression tree corresponds to `p.DOB.DayOfWeek` in the C# or Visual Basic renderings.
+Let's say you want to know which part of the rendering corresponds to the node at `Body.Left.Operand`.
 
 The `.ToString` extension methods have an additional overload that takes an `out Dictionary<string, (int start, int length)>`. Each key in the dictionary is the property path to an expression tree node from the root of the expression tree; the value is a tuple of the start and length of the corresponding substring.
 
@@ -107,7 +107,7 @@ Body                                                       p.DOB.DayOfWeek == Da
                                              (Person p) => p.DOB.DayOfWeek == DayOfWeek.Tuesday
 ```
 
-This tells us that the object corresponding to the text `p.DOB.DayOfWeek` is at `expr.Body.Left.Operand`.
+This tells us that the text corresponding to the object at `Body.Left.Operand` is `p.DOB.DayOfWeek`.
 
 ## The `language` parameter
 
