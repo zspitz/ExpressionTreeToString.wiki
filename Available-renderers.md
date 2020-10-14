@@ -130,7 +130,7 @@ Console.WriteLine(expr.ToString("Textual tree"));
   */
   ```
 
-### .NET Built-in ToString rendering
+### 6. .NET Built-in ToString rendering
 
 * String: `"ToString"`
 * Enum: `BuiltinRenderer.ToStringRenderer`
@@ -142,7 +142,7 @@ Console.WriteLine(expr.ToString("ToString"));
 */
 ```
 
-### .NET built-in DebugView rendering
+### 7. .NET built-in DebugView rendering
 
 * String: `"DebugView"`
 * Enum: `BuiltinRenderer.DebugView`
