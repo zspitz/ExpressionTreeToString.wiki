@@ -148,7 +148,10 @@ Console.WriteLine(expr.ToString("ToString"));
 * Enum: `BuiltinRenderer.DebugView`
 
 ```csharp
-.Lambda #Lambda1<System.Func`2[_tests.Person,System.Boolean]>(_tests.Person $p) {
-    (System.Int32)($p.DOB).DayOfWeek == 2
-}
+Console.WriteLine(expr.ToString("DebugView"));
+/*
+    .Lambda #Lambda1<System.Func`2[_tests.Person,System.Boolean]>(_tests.Person $p) {
+        (System.Int32)($p.DOB).DayOfWeek == 2
+    }
+*/
 ```
