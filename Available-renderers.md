@@ -11,13 +11,9 @@ There are currently 8 available renderers, which can be referred to either by a 
 </thead>
 <tbody>
   <tr>
-    <td>C#</td>
-    <td>
-
-`"C#"`</td>
-    <td>
-
-`BuiltinRenderer.CSharp`</td>
+    <td>C# pseudo-code</td>
+    <td nowrap=1><code>"C#"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.CSharp</code></td>
     <td>Ignored</td>
   </tr>
   <tr>
@@ -34,13 +30,9 @@ Console.WriteLine(expr.ToString("C#"));
 </td>
   </tr>
   <tr>
-    <td>Visual Basic</td>
-    <td>
-
-`"Visual Basic"`</td>
-    <td>
-
-`BuiltinRenderer.VisualBasic`</td>
+    <td>Visual Basic pseudo-code</td>
+    <td nowrap=1><code>"Visual Basic"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.VisualBasic</code></td>
     <td>Ignored</td>
   </tr>
   <tr>
@@ -57,12 +49,8 @@ Console.WriteLine(expr.ToString("Visual Basic"));
   </tr>
   <tr>
     <td>Factory methods which produce this expression</td>
-    <td>
-
-`Factory methods`</td>
-    <td>
-
-`BuiltinRenderer.FactoryMethods`</td>
+    <td nowrap=1><code>"Factory methods"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.FactoryMethods</code></td>
     <td>Required</td>
   </tr>
   <tr>
@@ -100,12 +88,8 @@ Console.WriteLine(expr.ToString("Factory methods"));
   </tr>
   <tr>
     <td>Dynamic LINQ equivalent of the expression</td>
-    <td>
-
-`Dynamic LINQ`</td>
-    <td>
-
-`BuiltinRenderer.DynamicLinq`</td>
+    <td nowrap=1><code>"Dynamic LINQ"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.DynamicLinq</code></td>
     <td>Ignored</td>
   </tr>
   <tr>
@@ -125,11 +109,8 @@ Console.WriteLine(expr1.ToString("Dynamic LINQ"));
   </tr>
   <tr>
     <td>Tree-like text view of NodeType, Type and Name</td>
-    <td>
-
-`Textual tree`</td>
-    <td>
-`BuiltinRenderer.TextualTree`</td>
+    <td nowrap=1><code>"Textual tree"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.TextualTree</code></td>
     <td>Optional</td>
   </tr>
   <tr>
@@ -149,12 +130,8 @@ Console.WriteLine(expr2.ToString("Textual tree", "C#"));
   </tr>
   <tr>
     <td>Object graph, described using object/collection initializers</td>
-    <td>
-
-`Object notation`</td>
-    <td>
-
-`BuiltinRenderer.ObjectNotation`</td>
+    <td nowrap=1><code>"Object notation"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.ObjectNotation</code></td>
     <td>Required</td>
   </tr>
   <tr>
@@ -188,11 +165,8 @@ Console.WriteLine(expr2.ToString("Object notation", "C#"));
   </tr>
   <tr>
     <td>.NET ToString</td>
-    <td>
-
-`ToString`</td>
-    <td>
-`BuiltinRenderer.ToStringRenderer`</td>
+    <td nowrap=1><code>"ToString"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.ToStringRenderer</code></td>
     <td>Ignored</td>
   </tr>
   <tr>
@@ -209,11 +183,8 @@ Console.WriteLine(expr2.ToString("ToString"));
   </tr>
   <tr>
     <td>.NET DebugView</td>
-    <td>
-
-`DebugView`</td>
-    <td>
-`BuiltinRenderer.DebugView`</td>
+    <td nowrap=1><code>"DebugView"`</code></td>
+    <td nowrap=1><code>BuiltinRenderer.DebugView</code></td>
     <td>Ignored</td>
   </tr>
   <tr>

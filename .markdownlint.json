@@ -2,7 +2,7 @@
     "MD041": false,
     "MD013": false,
     "no-inline-html": {
-        "allowed_elements": ["br", "table", "thead", "td", "tbody", "tr", "th"]
+        "allowed_elements": ["br", "table", "thead", "td", "tbody", "tr", "th", "code"]
     },
     "MD034": false
 }
