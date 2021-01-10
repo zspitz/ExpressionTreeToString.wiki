@@ -112,7 +112,9 @@ Console.WriteLine(expr.ToString("Factory methods"));
     <td colspan="4">
 
 ```csharp
-Expression<Func<Person, bool>> expr1 = p => p.DOB.DayOfWeek == DayOfWeek.Tuesday || p.DOB.DayOfWeek == DayOfWeek.Thursday;
+Expression<Func<Person, bool>> expr1 = p => 
+    p.DOB.DayOfWeek == DayOfWeek.Tuesday || 
+    p.DOB.DayOfWeek == DayOfWeek.Thursday;
 Console.WriteLine(expr1.ToString("Dynamic LINQ"));
 /*
     DOB.DayOfWeek in (DayOfWeek.Tuesday, DayOfWeek.Thursday)
