@@ -1,21 +1,50 @@
-There are currently 5 available renderers, which can be referred to either by a string or an enum value from `BuiltinRenderer`.
+There are currently 8 available renderers, which can be referred to either by a string or an enum value from `BuiltinRenderer`.
 
-### 1. C#-style pseudo-code
+<table>
+<thead>
+  <tr>
+    <th>Renderer</th>
+    <th>String</th>
+    <th>Enum</th>
+    <th>Language</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>C#</td>
+    <td>
 
-* String: `"C#"`
-* Enum: `BuiltinRenderer.CSharp`
+`"C#"`</td>
+    <td>
+
+`BuiltinRenderer.CSharp`</td>
+    <td>Ignored</td>
+  </tr>
+  <tr>
+    <td colspan="4">
 
 ```csharp
+Expression<Func<Person, bool>> expr = p => p.DOB.DayOfWeek == DayOfWeek.Tuesday;
 Console.WriteLine(expr.ToString("C#"));
 /*
     (Person p) => p.DOB.DayOfWeek == DayOfWeek.Tuesday
 */
 ```
 
-### 2. Visual Basic-style pseudocode
+</td>
+  </tr>
+  <tr>
+    <td>Visual Basic</td>
+    <td>
 
-* String: `"Visual Basic"`
-* Enum: `BuiltinRenderer.VisualBasic`
+`"Visual Basic"`</td>
+    <td>
+
+`BuiltinRenderer.VisualBasic`</td>
+    <td>Ignored</td>
+  </tr>
+  <tr>
+    <td colspan="4">
 
 ```csharp
 Console.WriteLine(expr.ToString("Visual Basic"));
@@ -24,12 +53,20 @@ Console.WriteLine(expr.ToString("Visual Basic"));
 */
 ```
 
-### 3. Factory methods
+</td>
+  </tr>
+  <tr>
+    <td>Factory methods which produce this expression</td>
+    <td>
 
-The factory method calls used to generate the expression, or one very much like it:
+`Factory methods`</td>
+    <td>
 
-* String: `"Factory methods"`
-* Enum: `BuiltinRenderer.FactoryMethods`
+`BuiltinRenderer.FactoryMethods`</td>
+    <td>Required</td>
+  </tr>
+  <tr>
+    <td colspan="4">
 
 ```csharp
 Console.WriteLine(expr.ToString("Factory methods"));
@@ -59,99 +96,137 @@ Console.WriteLine(expr.ToString("Factory methods"));
 */
 ```
 
-### 4 . Object notation
+</td>
+  </tr>
+  <tr>
+    <td>Dynamic LINQ equivalent of the expression</td>
+    <td>
 
-Describes objects and collections using initializer syntax:
+`Dynamic LINQ`</td>
+    <td>
 
-* String: `"Object notation"`
-* Enum: `BuiltinRenderer.ObjectNotation`
+`BuiltinRenderer.DynamicLinq`</td>
+    <td>Ignored</td>
+  </tr>
+  <tr>
+    <td colspan="4">
 
 ```csharp
-Console.WriteLine(expr.ToString("Object notation"));
+Expression<Func<Person, bool>> expr1 = p => p.DOB.DayOfWeek == DayOfWeek.Tuesday || p.DOB.DayOfWeek == DayOfWeek.Thursday;
+Console.WriteLine(expr1.ToString("Dynamic LINQ"));
 /*
+    DOB.DayOfWeek in (DayOfWeek.Tuesday, DayOfWeek.Thursday)
+*/
+```
+
+</td>
+  </tr>
+  <tr>
+    <td>Tree-like text view of NodeType, Type and Name</td>
+    <td>
+
+`Textual tree`</td>
+    <td>
+`BuiltinRenderer.TextualTree`</td>
+    <td>Optional</td>
+  </tr>
+  <tr>
+    <td colspan="4">
+
+```csharp
+Expression<Func<Person, bool>> expr2 = p => true;
+Console.WriteLine(expr2.ToString("Textual tree", "C#"));
+/*
+    Lambda (Func<Person, bool>)
+        · Parameters[0] - Parameter (Person) p
+        · Body - Constant (bool) = true
+*/
+```
+
+</td>
+  </tr>
+  <tr>
+    <td>Object graph, described using object/collection initializers</td>
+    <td>
+
+`Object notation`</td>
+    <td>
+
+`BuiltinRenderer.ObjectNotation`</td>
+    <td>Required</td>
+  </tr>
+  <tr>
+    <td colspan="4">
+
+```csharp
+Console.WriteLine(expr2.ToString("Object notation", "C#"));
+/*
+    var p = new ParameterExpression {
+        Type = typeof(Person),
+        IsByRef = false,
+        Name = "p"
+    };
+
     new Expression<Func<Person, bool>> {
         NodeType = ExpressionType.Lambda,
         Type = typeof(Func<Person, bool>),
         Parameters = new ReadOnlyCollection<ParameterExpression> {
-            new ParameterExpression {
-                Type = typeof(Person),
-                IsByRef = false,
-                Name = "p"
-            }
+            p
         },
-        Body = new BinaryExpression {
-            NodeType = ExpressionType.Equal,
+        Body = new ConstantExpression {
             Type = typeof(bool),
-            Left = new UnaryExpression {
-                NodeType = ExpressionType.Convert,
-                Type = typeof(int),
-                Operand = new MemberExpression {
-                    Type = typeof(DayOfWeek),
-                    Expression = new MemberExpression {
-                        Type = typeof(DateTime),
-                        Expression = new ParameterExpression {
-                            Type = typeof(Person),
-                            IsByRef = false,
-                            Name = "p"
-                        },
-                        Member = typeof(Person).GetProperty("DOB")
-                    },
-                    Member = typeof(DateTime).GetProperty("DayOfWeek")
-                }
-            },
-            Right = new ConstantExpression {
-                Type = typeof(int),
-                Value = 2
-            }
+            Value = true
         },
         ReturnType = typeof(bool)
     }
 */
 ```
 
-### 5. Textual tree
+</td>
+  </tr>
+  <tr>
+    <td>.NET ToString</td>
+    <td>
 
-Describes the structure of the expression tree: node type, reflection type, name and value, as appropriate
-
-* String: `"Textual tree"`
-* Enum: `BuiltinRenderer.TextualTree`
-
-```csharp
-Console.WriteLine(expr.ToString("Textual tree"));
-/*
-    Lambda (Func<Person, bool>)
-        Parameters[0] - Parameter (Person) p
-        Body - Equal (bool)
-            Left - Convert (int)
-                Operand - MemberAccess (DayOfWeek) DayOfWeek
-                    Expression - MemberAccess (DateTime) DOB
-                        Expression - Parameter (Person) p
-            Right - Constant (int) = 2
-  */
-  ```
-
-### 6. .NET Built-in ToString rendering
-
-* String: `"ToString"`
-* Enum: `BuiltinRenderer.ToStringRenderer`
+`ToString`</td>
+    <td>
+`BuiltinRenderer.ToStringRenderer`</td>
+    <td>Ignored</td>
+  </tr>
+  <tr>
+    <td colspan="4">
 
 ```csharp
-Console.WriteLine(expr.ToString("ToString"));
+Console.WriteLine(expr2.ToString("ToString"));
 /*
-    p => (Convert(p.DOB.DayOfWeek, Int32) == 2)
+    p => True
 */
 ```
 
-### 7. .NET built-in DebugView rendering
+</td>
+  </tr>
+  <tr>
+    <td>.NET DebugView</td>
+    <td>
 
-* String: `"DebugView"`
-* Enum: `BuiltinRenderer.DebugView`
+`DebugView`</td>
+    <td>
+`BuiltinRenderer.DebugView`</td>
+    <td>Ignored</td>
+  </tr>
+  <tr>
+    <td colspan="4">
 
 ```csharp
-Console.WriteLine(expr.ToString("DebugView"));
+Console.WriteLine(expr2.ToString("DebugView"));
 /*
     .Lambda #Lambda1<System.Func`2[_tests.Person,System.Boolean]>(_tests.Person $p) {
-        (System.Int32)($p.DOB).DayOfWeek == 2
+        True
     }
 */
 ```
+
+</td>
+  </tr>
+</tbody>
+</table>
