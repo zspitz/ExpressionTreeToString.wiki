@@ -49,7 +49,7 @@ The following sections describe how `BlockExpression` is rendered in the C# and 
 
 ## Rendering `BlockExpression`s in the C# renderer
 
-When an inline expression is expected (such as in a ternary if, or some binary operation), a `BlockExpression` is rendered using parentheses and the C# comma operator:
+When an inline expression is expected (such as in a ternary if, or some binary operation), a `BlockExpression` is rendered using parentheses and a C-style comma operator:
 
 ```text
 () => (
