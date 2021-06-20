@@ -101,7 +101,7 @@ Expression<Func<Person, bool>> expr1 = p =>
     p.DOB.DayOfWeek == DayOfWeek.Thursday;
 Console.WriteLine(expr1.ToString("Dynamic LINQ"));
 /*
-    DOB.DayOfWeek in (DayOfWeek.Tuesday, DayOfWeek.Thursday)
+    "DOB.DayOfWeek in (DayOfWeek.Tuesday, DayOfWeek.Thursday)"
 */
 ```
 
