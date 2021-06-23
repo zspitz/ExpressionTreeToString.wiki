@@ -90,7 +90,7 @@ Console.WriteLine(expr.ToString("Factory methods"));
     <td>Dynamic LINQ equivalent of the expression</td>
     <td nowrap=1><code>"Dynamic LINQ"</code></td>
     <td nowrap=1><code>BuiltinRenderer.DynamicLinq</code></td>
-    <td>Ignored</td>
+    <td>Required</td>
   </tr>
   <tr>
     <td colspan="4">
@@ -99,9 +99,20 @@ Console.WriteLine(expr.ToString("Factory methods"));
 Expression<Func<Person, bool>> expr1 = p => 
     p.DOB.DayOfWeek == DayOfWeek.Tuesday || 
     p.DOB.DayOfWeek == DayOfWeek.Thursday;
-Console.WriteLine(expr1.ToString("Dynamic LINQ"));
+Console.WriteLine(expr1.ToString("Dynamic LINQ", "C#"));
 /*
     "DOB.DayOfWeek in (DayOfWeek.Tuesday, DayOfWeek.Thursday)"
+*/
+
+Expression expr2 = Enumerable.Empty<Person>()
+    .AsQueryable()
+    .Where(x => x.Age <= 20)
+    .OrderBy(x => x != null && x.LastName != null ? x.LastName[0] : ' ')
+    .ThenBy(x => x != null && x.FirstName != null ? x.FirstName[0] : ' ')
+    .Expression;
+Console.WriteLine(expr2.ToString("Dynamic LINQ", "C#"));
+/*
+    #EnumerableQuery<Person>.Where("Age <= 20").OrderBy("np(LastName[0], \' \')").ThenBy("np(FirstName[0], \' \')")    
 */
 ```
 
