@@ -128,7 +128,7 @@ Console.WriteLine(expr2.ToString("Dynamic LINQ", "C#"));
     <td colspan="4">
 
 ```csharp
-Expression<Func<Person, bool>> expr2 = p => true;
+Expression<Func<Person, bool>> expr3 = p => true;
 Console.WriteLine(expr2.ToString("Textual tree", "C#"));
 /*
     Lambda (Func<Person, bool>)
@@ -149,7 +149,7 @@ Console.WriteLine(expr2.ToString("Textual tree", "C#"));
     <td colspan="4">
 
 ```csharp
-Console.WriteLine(expr2.ToString("Object notation", "C#"));
+Console.WriteLine(expr3.ToString("Object notation", "C#"));
 /*
     var p = new ParameterExpression {
         Type = typeof(Person),
@@ -184,7 +184,7 @@ Console.WriteLine(expr2.ToString("Object notation", "C#"));
     <td colspan="4">
 
 ```csharp
-Console.WriteLine(expr2.ToString("ToString"));
+Console.WriteLine(expr3.ToString("ToString"));
 /*
     p => True
 */
@@ -202,7 +202,7 @@ Console.WriteLine(expr2.ToString("ToString"));
     <td colspan="4">
 
 ```csharp
-Console.WriteLine(expr2.ToString("DebugView"));
+Console.WriteLine(expr3.ToString("DebugView"));
 /*
     .Lambda #Lambda1<System.Func`2[_tests.Person,System.Boolean]>(_tests.Person $p) {
         True
