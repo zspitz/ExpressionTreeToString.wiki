@@ -47,7 +47,7 @@ Console.WriteLine(expr.ToString("Visual Basic"));
 
 </td>
   </tr>
-  <tr>
+  <tr id="factory-methods">
     <td>Factory methods which produce this expression</td>
     <td nowrap=1><code>"Factory methods"</code></td>
     <td nowrap=1><code>BuiltinRenderer.FactoryMethods</code></td>
