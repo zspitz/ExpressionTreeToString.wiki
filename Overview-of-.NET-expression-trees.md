@@ -14,7 +14,7 @@ This can be broken down into parts:
 
 * addition
   * of the value of parameter/variable `x`
-  * and the value of parameter/variable `y`
+  * and the constant integer `17`
 
 You can construct a data structure with the same information using the types in the [**System.Linq.Expressions**](https://docs.microsoft.com/dotnet/api/system.linq.expressions) namespace:
 
